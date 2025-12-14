@@ -1,0 +1,40 @@
+{
+  "name": "elevenlabs-mcp-tts",
+  "version": "1.0.0",
+  "description": "MCP server for ElevenLabs Text-to-Speech integration with OpenCode",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/test-server.js"
+  },
+  "keywords": [
+    "mcp",
+    "elevenlabs",
+    "tts",
+    "text-to-speech",
+    "opencode",
+    "voice",
+    "audio"
+  ],
+  "author": "Kuro",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurojs/elevenlabs-mcp-tts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kurojs/elevenlabs-mcp-tts/issues"
+  },
+    "homepage": "https://github.com/kurojs/elevenlabs-mcp-tts#readme"
+}
