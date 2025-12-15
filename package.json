@@ -31,10 +31,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kurojs/elevenlabs-mcp-tts.git"
+    "url": "https://github.com/kurojs/elevenlabs-mcp-tts.git"
   },
   "bugs": {
     "url": "https://github.com/kurojs/elevenlabs-mcp-tts/issues"
   },
-    "homepage": "https://github.com/kurojs/elevenlabs-mcp-tts#readme"
+  "homepage": "https://github.com/kurojs/elevenlabs-mcp-tts#readme"
 }

@@ -35,8 +35,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             },
             voice_id: {
               type: 'string',
-              description: 'Voice ID (default: h3KZVBOooxHZiKRxnsdE - Adam voice)',
-              default: 'h3KZVBOooxHZiKRxnsdE',
+              description: 'Voice ID (default: CwhRBWXzGAHq8TQ4Fs17 - Roger voice)',
+              default: 'CwhRBWXzGAHq8TQ4Fs17',
             },
             model_id: {
               type: 'string',
@@ -55,7 +55,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
 
   if (name === 'text_to_speech') {
-    const { text, voice_id = 'h3KZVBOooxHZiKRxnsdE', model_id = 'eleven_multilingual_v2' } = args;
+    const { text, voice_id = 'CwhRBWXzGAHq8TQ4Fs17', model_id = 'eleven_multilingual_v2' } = args;
     
     try {
       const apiKey = process.env.ELEVENLABS_API_KEY;

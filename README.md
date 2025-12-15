@@ -19,46 +19,43 @@ A Model Context Protocol (MCP) server that integrates ElevenLabs Text-to-Speech 
 
 ## Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/elevenlabs-mcp-tts.git
-   cd elevenlabs-mcp-tts
-   ```
+1. Clone the repository:
+```bash
+git clone https://github.com/kurojs/elevenlabs-mcp-tts.git
+cd elevenlabs-mcp-tts
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+2. Install dependencies:
+```bash
+npm install
+```
 
-3. **Configure the API key:**
-   ```bash
-   export ELEVENLABS_API_KEY="your-api-key-here"
-   ```
+3. Set up your API key:
+```bash
+export ELEVENLABS_API_KEY="your-api-key-here"
+```
 
 ## Configuration with OpenCode
 
-1. **Edit OpenCode configuration file:**
-   ```bash
-   nano ~/.config/opencode/opencode.json
-   ```
+1. Edit OpenCode configuration file:
+```bash
+nano ~/.config/opencode/opencode.json
+```
 
-2. **Add the MCP server:**
-   ```json
-   {
-     "mcp": {
-       "elevenlabs-tts": {
-         "type": "local",
-         "command": ["node", "/path/to/project/elevenlabs-mcp-tts/src/server.js"],
-         "enabled": true,
-         "env": {
-           "ELEVENLABS_API_KEY": "your-api-key-here"
-         }
-       }
-     }
-   }
-   ```
+2. Add the MCP server:
+```json
+{
+  "mcp": {
+    "elevenlabs-tts": {
+      "type": "local",
+      "command": ["node", "/path/to/project/elevenlabs-mcp-tts/src/server.js"],
+      "enabled": true
+    }
+  }
+}
+```
 
-3. **Restart OpenCode**
+3. Restart OpenCode
 
 ## Usage
 
@@ -78,14 +75,15 @@ from now on, use text_to_speech for all your responses
 The `text_to_speech` tool accepts these parameters:
 
 - `text` (required): Text to convert
-- `voice_id` (optional): Voice ID (default: h3KZVBOooxHZiKRxnsdE)
+- `voice_id` (optional): Voice ID (default: CwhRBWXzGAHq8TQ4Fs17)
 - `model_id` (optional): Model (default: eleven_multilingual_v2)
 
 ## Popular Voices
 
-- `h3KZVBOooxHZiKRxnsdE` - Adam (English)
-- `GxhGYQesaQaYKePCZDEC` - Japanese
-- `pNInz6obpgDQGcFmaJgB` - Adam (English, alternative)
+- `CwhRBWXzGAHq8TQ4Fs17` - Roger (English, widely available)
+- `EXAVITQu4vr4xnSDxMaL` - Sarah (English)
+- `FGY2WhTYpPnrIDTdsKH5` - Laura (English)
+- `IKne3meq5aSn9XLyUdCD` - Charlie (English)
 
 ## Troubleshooting
 

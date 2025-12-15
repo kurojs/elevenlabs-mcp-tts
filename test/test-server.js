@@ -37,7 +37,7 @@ async function testServer() {
         name: 'text_to_speech',
         arguments: {
           text: 'This is a test of the ElevenLabs MCP TTS server. If you can hear this, it\'s working perfectly!',
-          voice_id: 'h3KZVBOooxHZiKRxnsdE'
+          voice_id: 'CwhRBWXzGAHq8TQ4Fs17'
         }
       }
     });
