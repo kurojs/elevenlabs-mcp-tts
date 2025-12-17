@@ -30,10 +30,11 @@ cd elevenlabs-mcp-tts
 npm install
 ```
 
-3. Set up your API key:
+3. Configure your API key in the server file:
 ```bash
-export ELEVENLABS_API_KEY="your-api-key-here"
+nano src/server.js
 ```
+Update line 64 with your ElevenLabs API key.
 
 ## Configuration with OpenCode
 
@@ -48,7 +49,7 @@ nano ~/.config/opencode/opencode.json
   "mcp": {
     "elevenlabs-tts": {
       "type": "local",
-      "command": ["node", "/path/to/project/elevenlabs-mcp-tts/src/server.js"],
+      "command": ["node", "/home/kuro/mcp-tts/server.js"],
       "enabled": true
     }
   }
@@ -75,7 +76,7 @@ from now on, use text_to_speech for all your responses
 The `text_to_speech` tool accepts these parameters:
 
 - `text` (required): Text to convert
-- `voice_id` (optional): Voice ID (default: CwhRBWXzGAHq8TQ4Fs17)
+- `voice_id` (optional): Voice ID (default: 01Sca6E8phd1rq7mKoii)
 - `model_id` (optional): Model (default: eleven_multilingual_v2)
 
 ## Popular Voices
@@ -93,9 +94,9 @@ The `text_to_speech` tool accepts these parameters:
 - Check system volume
 
 ### API key error:
-- Verify the API key is valid
+- Verify the API key in server.js is valid
 - Make sure you have credits in ElevenLabs
-- Check that the environment variable is set
+- Check that the API key is correctly configured in the server file
 
 ### OpenCode can't find the server:
 - Verify the path in the configuration file
@@ -107,10 +108,6 @@ The `text_to_speech` tool accepts these parameters:
 To test the MCP server manually:
 
 ```bash
-# Set the API key
-export ELEVENLABS_API_KEY="your-api-key"
-
-# Test the server
 echo '{"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}' | node src/server.js
 ```
 
