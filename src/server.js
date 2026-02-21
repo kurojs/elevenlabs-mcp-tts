@@ -82,45 +82,52 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
 
       const audioBuffer = await response.arrayBuffer();
-      
-      // Save to temp file and play
-      const fs = await import('fs/promises');
-      const path = await import('path');
+
+      const { writeFile, unlink, copyFile } = await import('fs/promises');
       const { exec } = await import('child_process');
       const { promisify } = await import('util');
       const execAsync = promisify(exec);
-      
-      const tempFile = `/tmp/mcp_tts_${Date.now()}.mp3`;
-      await fs.writeFile(tempFile, Buffer.from(audioBuffer));
-      
-      // Play audio using paplay (Linux/PulseAudio)
-      try {
-        await execAsync(`paplay "${tempFile}" 2>/dev/null`);
-        
-        // Clean up after playing
-        setTimeout(() => {
-          fs.unlink(tempFile).catch(() => {});
-        }, 3000);
-        
-        return {
-          content: [
-            {
-              type: 'text',
-              text: `Text-to-speech generated and played: "${text.substring(0, 100)}${text.length > 100 ? '...' : ''}"`,
-            },
-          ],
-        };
-      } catch (playError) {
-        // If paplay fails, just save the file
-        return {
-          content: [
-            {
-              type: 'text',
-              text: `Text-to-speech generated and saved to: ${tempFile}`,
-            },
-          ],
-        };
+
+      const filename = `mcp_tts_${Date.now()}.mp3`;
+      const tempFile = `/tmp/${filename}`;
+      await writeFile(tempFile, Buffer.from(audioBuffer));
+
+      let played = false;
+
+      if (process.platform === 'win32') {
+        try {
+          await execAsync(`powershell -Command "Add-Type -AssemblyName presentationCore; $mp = New-Object System.Windows.Media.MediaPlayer; $mp.Open([uri]'${tempFile}'); $mp.Play(); Start-Sleep -Milliseconds 6000; $mp.Stop(); $mp.Close()"`);
+          played = true;
+        } catch {}
+      } else {
+        try {
+          await execAsync(`paplay "${tempFile}" 2>/dev/null`);
+          played = true;
+        } catch {}
+
+        if (!played) {
+          try {
+            const winTmp = `/mnt/c/Windows/Temp/${filename}`;
+            await copyFile(tempFile, winTmp);
+            await execAsync(`powershell.exe -Command "Add-Type -AssemblyName presentationCore; $mp = New-Object System.Windows.Media.MediaPlayer; $mp.Open([uri]'C:/Windows/Temp/${filename}'); $mp.Play(); Start-Sleep -Milliseconds 6000; $mp.Stop(); $mp.Close()" 2>/dev/null`);
+            setTimeout(() => unlink(winTmp).catch(() => {}), 10000);
+            played = true;
+          } catch {}
+        }
       }
+
+      setTimeout(() => unlink(tempFile).catch(() => {}), 10000);
+
+      return {
+        content: [
+          {
+            type: 'text',
+            text: played
+              ? `Text-to-speech generated and played: "${text.substring(0, 100)}${text.length > 100 ? '...' : ''}"`
+              : `Text-to-speech generated and saved to: ${tempFile}`,
+          },
+        ],
+      };
     } catch (error) {
       return {
         content: [
